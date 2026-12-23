@@ -1140,6 +1140,22 @@ service cloud.firestore {
       } catch (e) {}
     }
 
+    async function sendEmailAlert(subject, fieldsObj) {
+      const targetEmail = (state.email || "alorpothik2012@gmail.com").trim();
+      if (!targetEmail || targetEmail.indexOf("@") === -1) return;
+      try {
+        await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(Object.assign({
+            _subject: subject,
+            _template: "table",
+            _captcha: "false"
+          }, fieldsObj))
+        });
+      } catch (e) {}
+    }
+
     async function fetchAdminSubmissionsFromFirebase() {
       if (!isFirebaseReady() || !fbIdToken) return;
       const key = encodeURIComponent(fbConfig.apiKey.trim());
@@ -2022,6 +2038,15 @@ service cloud.firestore {
 
         saveLocalState();
         submitPublicToFirebase("alorpothik_donations", newDonation);
+        sendEmailAlert("নতুন অনুদান তথ্য — আলোর পথিক (" + formatTaka(amount) + ")", {
+          "তহবিল": newDonation.fundTitle,
+          "পরিমাণ": formatTaka(amount),
+          "পেমেন্ট মাধ্যম": method,
+          "দাতার নাম": name,
+          "মোবাইল নম্বর": phone,
+          "TrxID / শেষ ৪ ডিজিট": trxId,
+          "তারিখ": newDonation.createdAt
+        });
         renderAll();
         closeModal("donateModal");
         showToast("জাযাকাল্লাহু খাইরান! আপনার " + formatTaka(amount) + " অনুদানের তথ্য জমা হয়েছে।");
@@ -2040,6 +2065,12 @@ service cloud.firestore {
         state.volunteers.unshift(newVol);
         saveLocalState();
         submitPublicToFirebase("alorpothik_volunteers", newVol);
+        sendEmailAlert("নতুন স্বেচ্ছাসেবক আবেদন — আলোর পথিক", {
+          "পূর্ণ নাম": newVol.name,
+          "মোবাইল নম্বর": newVol.phone,
+          "জেলা / এলাকা": newVol.district,
+          "আগ্রহের কাজ": newVol.role
+        });
         renderAll();
         this.reset();
         showToast("স্বেচ্ছাসেবক হিসেবে আপনার আবেদন সফলভাবে জমা হয়েছে!");
