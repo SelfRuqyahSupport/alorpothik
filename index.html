@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Analytics (Firebase Analytics: alorpothik) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EZ51YQWMKX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EZ51YQWMKX');
+  </script>
   <title>আলোর পথিক সমাজ সংঘ (যুব প্রয়াস) — স্থাপিত ২০১২ খ্রিঃ</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -939,8 +947,13 @@ service cloud.firestore {
     // FIREBASE CONFIGURATION (Vercel/GitHub-এ লাইভ করার আগে চাইলে এখানে বসাতে পারেন)
     // =========================================================================
     const DEFAULT_FIREBASE = {
-      projectId: "", // উদাহরণ: "alorpothik-website"
-      apiKey: ""     // উদাহরণ: "AIzaSyXXXXXXXXXXXX"
+      projectId: "alorpothik",
+      apiKey: "AIzaSyBPYbDqNLLfkqyYewmgNKDO3mGXXNI0bBo",
+      authDomain: "alorpothik.firebaseapp.com",
+      storageBucket: "alorpothik.firebasestorage.app",
+      messagingSenderId: "529087767472",
+      appId: "1:529087767472:web:5881e9649da4ba480e6c75",
+      measurementId: "G-EZ51YQWMKX"
     };
 
     const STORAGE_KEY = "alorpothik_site_state_v4";
@@ -1073,7 +1086,10 @@ service cloud.firestore {
     function loadFbConfig() {
       try {
         const raw = localStorage.getItem(FB_STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.projectId && parsed.apiKey) return parsed;
+        }
       } catch (e) {}
       return Object.assign({}, DEFAULT_FIREBASE);
     }
