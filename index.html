@@ -184,7 +184,7 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">অনুদানের পরিমাণ (টাকা) *</label>
+                <label for="quickAmountInput" class="block text-xs font-semibold text-slate-700 mb-1.5">অনুদানের পরিমাণ (টাকা) *</label>
                 <div class="grid grid-cols-4 gap-2 mb-2.5" id="quickAmountBtns">
                   <button type="button" data-amount="100" class="amount-pill py-2 rounded-lg border border-emerald-200 bg-emerald-50/60 hover:bg-[#0E6B47] hover:text-white text-xs sm:text-sm font-bold text-[#084C32] transition">৳১০০</button>
                   <button type="button" data-amount="500" class="amount-pill py-2 rounded-lg border border-[#0E6B47] bg-[#0E6B47] text-white text-xs sm:text-sm font-bold transition">৳৫০০</button>
@@ -193,18 +193,18 @@
                 </div>
                 <div class="relative">
                   <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold">৳</span>
-                  <input type="number" id="quickAmountInput" min="10" value="500" required placeholder="অন্যান্য পরিমাণ লিখুন" class="w-full rounded-xl border border-slate-200 pl-8 pr-4 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0E6B47]" />
+                  <input type="number" id="quickAmountInput" min="10" max="1000000" step="1" value="500" required placeholder="অন্যান্য পরিমাণ লিখুন" class="w-full rounded-xl border border-slate-200 pl-8 pr-4 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0E6B47]" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label for="quickDonorName" class="block text-xs font-semibold text-slate-700 mb-1">আপনার নাম (ঐচ্ছিক)</label>
-                  <input type="text" id="quickDonorName" placeholder="যেমন: আব্দুল্লাহ" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B47]" />
+                  <input type="text" id="quickDonorName" maxlength="80" placeholder="যেমন: আব্দুল্লাহ" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B47]" />
                 </div>
                 <div>
                   <label for="quickDonorPhone" class="block text-xs font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
-                  <input type="tel" id="quickDonorPhone" required placeholder="01XXXXXXXXX" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B47]" />
+                  <input type="tel" id="quickDonorPhone" required pattern="^01[3-9]\d{8}$" maxlength="11" title="সঠিক ১১ ডিজিটের বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)" placeholder="01XXXXXXXXX" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B47]" />
                 </div>
               </div>
 
@@ -466,6 +466,9 @@
             </select>
           </div>
           <div class="sm:col-span-2">
+            <p class="text-[11px] text-slate-500 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+              <strong>গোপনীয়তা তথ্য:</strong> আপনার আবেদনের তথ্য তৃতীয় পক্ষের ইমেইল সার্ভিস <strong>formsubmit.co</strong>-এর মাধ্যমে সংগঠনের ইমেইলে পাঠানো হবে।
+            </p>
             <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0E6B47] hover:bg-[#084C32] text-white font-bold text-sm shadow-sm transition inline-flex items-center justify-center gap-2">
               <i data-lucide="user-plus" class="w-4 h-4"></i>
               স্বেচ্ছাসেবক আবেদন জমা দিন
@@ -597,6 +600,9 @@
             <label for="modalTrxId" class="block text-xs font-semibold text-slate-700 mb-1">Transaction ID (TrxID) / শেষ ৪ ডিজিট *</label>
             <input type="text" id="modalTrxId" required placeholder="যেমন: 9K8L7M6N5P বা শেষ ৪ ডিজিট" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0E6B47]" />
           </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+            <strong>গোপনীয়তা তথ্য:</strong> অনুদান যাচাইয়ের জন্য আপনার নাম, মোবাইল নম্বর ও TrxID তৃতীয় পক্ষের ইমেইল সার্ভিস <strong>formsubmit.co</strong>-এর মাধ্যমে সংগঠনের ইমেইলে পাঠানো হবে।
+          </p>
           <button type="submit" class="w-full py-3 rounded-xl bg-[#0E6B47] hover:bg-[#084C32] text-white font-bold text-sm shadow-sm transition">
             অনুদান নিশ্চিত করুন
           </button>
@@ -666,7 +672,7 @@
       <!-- Local Preview Mode Box (Shown before Firebase is connected) -->
       <div id="localDemoLoginBox" class="space-y-3">
         <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 leading-relaxed">
-          <strong>ডেমো / লোকাল প্রিভিউ মোড:</strong> এখন Firebase যুক্ত নেই। লাইভ সাইটে প্রকৃত নিরাপত্তার জন্য অ্যাডমিন প্যানেলের <strong>Firebase ট্যাবে</strong> গিয়ে Email/Password Auth চালু করুন।
+          <strong>ডেমো / লোকাল প্রিভিউ মোড:</strong> এখন ক্লাউড সিঙ্ক যুক্ত নেই। লাইভ সাইটে নিরাপদ লগইনের জন্য অ্যাডমিন সেটিংস থেকে ক্লাউড সিঙ্ক ও অ্যাডমিন অ্যাকাউন্ট কনফিগার করুন।
         </div>
         <button type="button" id="enterLocalAdminBtn" class="w-full py-2.5 rounded-xl bg-[#0E6B47] hover:bg-[#084C32] text-white font-bold text-sm transition">লোকাল অ্যাডমিন প্যানেলে প্রবেশ করুন</button>
       </div>
@@ -884,17 +890,22 @@
               <pre id="firestoreRulesText" class="overflow-x-auto pr-16">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      // Firebase Console -> Authentication -> Users থেকে আপনার আসল UID এখানে বসান
+      return request.auth != null
+        && request.auth.uid == 'YOUR_ADMIN_UID';
+    }
     match /alorpothik/siteData {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
     match /alorpothik_donations/{docId} {
       allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow read, update, delete: if isAdmin();
     }
     match /alorpothik_volunteers/{docId} {
       allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow read, update, delete: if isAdmin();
     }
   }
 }</pre>
@@ -956,7 +967,7 @@ service cloud.firestore {
       measurementId: "G-EZ51YQWMKX"
     };
 
-    const STORAGE_KEY = "alorpothik_site_state_v7";
+    const STORAGE_KEY = "alorpothik_site_state_v8";
     const FB_STORAGE_KEY = "alorpothik_fb_config_v1";
 
     const DEFAULT_STATE = {
@@ -1335,7 +1346,20 @@ service cloud.firestore {
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url, fallback) {
+      const fb = fallback || "#";
+      const raw = String(url || "").trim();
+      if (!raw) return fb;
+      if (raw.startsWith("#") || raw.startsWith("/")) return raw;
+      try {
+        const parsed = new URL(raw, window.location.origin);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+      } catch (e) {}
+      return fb;
     }
 
     function showToast(msg, type) {
@@ -1402,10 +1426,11 @@ service cloud.firestore {
 
       const fbLinkTop = document.getElementById("socialFbLinkTop");
       const fbLinkContact = document.getElementById("contactFacebookLink");
-      fbLinkTop.href = state.facebookUrl;
-      fbLinkContact.href = state.facebookUrl;
+      const safeFbHref = safeUrl(state.facebookUrl, "https://www.facebook.com/AloorPothiksomaj");
+      fbLinkTop.href = safeFbHref;
+      fbLinkContact.href = safeFbHref;
       const fbLinkFooter = document.getElementById("footerFbLink");
-      if (fbLinkFooter) fbLinkFooter.href = state.facebookUrl;
+      if (fbLinkFooter) fbLinkFooter.href = safeFbHref;
       document.getElementById("contactFbText").textContent = state.facebookUrl;
       const phoneVal = state.phone || "+880 1872-547010";
       const phoneTextEl = document.getElementById("contactPhoneText");
@@ -1495,7 +1520,7 @@ service cloud.firestore {
     function renderAccounts() {
       const grid = document.getElementById("accountsGrid");
       if (!state.accounts.length) {
-        const fbUrl = escapeHtml(state.facebookUrl || "https://www.facebook.com/AloorPothiksomaj");
+        const fbUrl = escapeHtml(safeUrl(state.facebookUrl, "https://www.facebook.com/AloorPothiksomaj"));
         const phoneClean = (state.phone || "+880 1872-547010").replace(/[^0-9]/g, "");
         const phoneDisplay = escapeHtml(state.phone || "+880 1872-547010");
         grid.innerHTML =
@@ -1553,7 +1578,7 @@ service cloud.firestore {
     function renderVideos() {
       const grid = document.getElementById("videosGrid");
       grid.innerHTML = state.videos.map(function(v) {
-        return '<a href="' + escapeHtml(v.url) + '" target="_blank" rel="noopener noreferrer" class="group bg-[#F6F9F7] hover:bg-emerald-50/80 border border-emerald-100 rounded-xl p-4 flex items-start gap-3.5 transition">' +
+        return '<a href="' + escapeHtml(safeUrl(v.url, "#")) + '" target="_blank" rel="noopener noreferrer" class="group bg-[#F6F9F7] hover:bg-emerald-50/80 border border-emerald-100 rounded-xl p-4 flex items-start gap-3.5 transition">' +
           '<div class="w-11 h-11 rounded-xl bg-[#0E6B47] group-hover:bg-[#084C32] text-white flex items-center justify-center shrink-0 transition">' +
             '<i data-lucide="play" class="w-5 h-5 fill-current"></i>' +
           '</div>' +
@@ -1590,7 +1615,7 @@ service cloud.firestore {
 
       const listEl = document.getElementById("modalAccountsList");
       if (!state.accounts.length) {
-        const fbUrl = escapeHtml(state.facebookUrl || "https://www.facebook.com/AloorPothiksomaj");
+        const fbUrl = escapeHtml(safeUrl(state.facebookUrl, "https://www.facebook.com/AloorPothiksomaj"));
         const phoneClean = (state.phone || "+880 1872-547010").replace(/[^0-9]/g, "");
         const phoneDisplay = escapeHtml(state.phone || "+880 1872-547010");
         listEl.innerHTML =
@@ -1972,19 +1997,34 @@ service cloud.firestore {
           const id = toggleDon.getAttribute("data-toggle-don");
           state.donations.forEach(function(d) {
             if (d.id === id) {
-              d.verified = !d.verified;
+              const wasVerified = !!d.verified;
+              d.verified = !wasVerified;
+              const f = state.funds.find(function(item) { return item.id === d.fundId; });
+              if (f) {
+                const amt = Number(d.amount) || 0;
+                f.raised = Math.max(0, (Number(f.raised) || 0) + (d.verified ? amt : -amt));
+              }
               if (d._docName) patchFirebaseDoc(d._docName, d);
             }
           });
           pushToFirebase();
           renderAll();
-          showToast("অনুদান স্ট্যাটাস আপডেট হয়েছে");
+          showToast("অনুদান স্ট্যাটাস ও তহবিলের হিসাব আপডেট হয়েছে");
           return;
         }
         const delDon = e.target.closest("[data-del-don]");
         if (delDon) {
           const id = delDon.getAttribute("data-del-don");
           const targetDon = state.donations.find(function(d) { return d.id === id; });
+          if (targetDon && targetDon.verified) {
+            const deductAmt = Number(targetDon.amount) || 0;
+            const ok = window.confirm("এই অনুদানটি ভেরিফাইড (" + formatTaka(deductAmt) + ")। মুছে ফেললে তহবিলের \"সংগৃহীত\" হিসাব থেকেও এই টাকা বিয়োগ হবে। তবুও মুছবেন?");
+            if (!ok) return;
+            const f = state.funds.find(function(item) { return item.id === targetDon.fundId; });
+            if (f) {
+              f.raised = Math.max(0, (Number(f.raised) || 0) - deductAmt);
+            }
+          }
           if (targetDon && targetDon._docName) deleteFirebaseDoc(targetDon._docName);
           state.donations = state.donations.filter(function(d) { return d.id !== id; });
           pushToFirebase();
@@ -2037,10 +2077,7 @@ service cloud.firestore {
         };
         state.donations.unshift(newDonation);
 
-        if (fund) {
-          fund.raised = (Number(fund.raised) || 0) + amount;
-        }
-
+        // তহবিলের সংগৃহীত টাকা অ্যাডমিন verify করার পরই যুক্ত হবে
         saveLocalState();
         submitPublicToFirebase("alorpothik_donations", newDonation);
         sendEmailAlert("নতুন অনুদান তথ্য — আলোর পথিক (" + formatTaka(amount) + ")", {
@@ -2054,7 +2091,7 @@ service cloud.firestore {
         });
         renderAll();
         closeModal("donateModal");
-        showToast("জাযাকাল্লাহু খাইরান! আপনার " + formatTaka(amount) + " অনুদানের তথ্য জমা হয়েছে।");
+        showToast("জাযাকাল্লাহু খাইরান! আপনার " + formatTaka(amount) + " অনুদানের তথ্য জমা হয়েছে (যাচাইয়ের পর তহবিলে যোগ হবে)।");
       });
 
       // Volunteer Registration
