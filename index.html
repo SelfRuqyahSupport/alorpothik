@@ -11,7 +11,7 @@
     gtag('js', new Date());
     gtag('config', 'G-EZ51YQWMKX');
   </script>
-  <title>আলোর পথিক সমাজ সংঘ (যুব প্রয়াস) — স্থাপিত ২০১২ খ্রিঃ</title>
+  <title>আলোর পথিক সমাজ সংঘ (যুব প্রয়াস) — স্থাপিত ২০১৯ খ্রিঃ</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,7 +83,7 @@
         </div>
         <div class="min-w-0">
           <div id="navSiteName" class="font-bold text-base sm:text-xl text-[#084C32] leading-tight truncate">আলোর পথিক সমাজ সংঘ</div>
-          <div id="navTagline" class="text-[11px] sm:text-xs text-slate-500 truncate">যুব প্রয়াস • স্থাপিত ২০১২ খ্রিঃ</div>
+          <div id="navTagline" class="text-[11px] sm:text-xs text-slate-500 truncate">যুব প্রয়াস • স্থাপিত ২০১৯ খ্রিঃ</div>
         </div>
       </a>
 
@@ -226,6 +226,22 @@
     </div>
   </section>
 
+  <!-- Prominent Notice Board (Moved right below Stats for high visibility) -->
+  <section id="notices" class="bg-[#ECF7F2] border-b border-emerald-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[#0E6B47] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="megaphone" class="w-4 h-4"></i>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-[#084C32]">জরুরি নোটিশ ও সাম্প্রতিক আপডেট</h2>
+        </div>
+        <span class="text-xs font-semibold text-[#0E6B47] bg-white border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto">নোটিশ বোর্ড</span>
+      </div>
+      <div id="noticesList" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+    </div>
+  </section>
+
   <!-- Donation Funds Section -->
   <section id="funds" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -350,35 +366,19 @@
     </div>
   </section>
 
-  <!-- Dawah Videos & Notice Board Section -->
+  <!-- Dawah Videos Section (Full width) -->
   <section id="videos" class="bg-white border-y border-emerald-100 py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Videos (8 cols) -->
-        <div class="lg:col-span-8">
-          <div class="flex items-center justify-between gap-3 mb-6">
-            <div>
-              <span class="text-xs font-bold text-[#0E6B47] bg-emerald-100 px-3 py-1 rounded-full">আলোর পথিক মিডিয়া</span>
-              <h2 class="text-2xl font-bold text-[#084C32] mt-1.5">মুসলিম বিজ্ঞানী সিরিজ ও দাওয়াহ রিলস</h2>
-            </div>
-            <a id="socialFbLinkTop" href="https://www.facebook.com/AloorPothiksomaj" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[#0E6B47] hover:underline flex items-center gap-1">
-              ফেসবুক পেজ <i data-lucide="external-link" class="w-4 h-4"></i>
-            </a>
-          </div>
-          <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+          <span class="text-xs font-bold text-[#0E6B47] bg-emerald-100 px-3 py-1 rounded-full">আলোর পথিক মিডিয়া</span>
+          <h2 class="text-2xl font-bold text-[#084C32] mt-1.5">মুসলিম বিজ্ঞানী সিরিজ ও দাওয়াহ রিলস</h2>
         </div>
-
-        <!-- Notice Board (4 cols) -->
-        <div class="lg:col-span-4">
-          <div class="bg-[#F6F9F7] rounded-2xl border border-emerald-100 p-5 h-full">
-            <div class="flex items-center gap-2 pb-3 border-b border-emerald-100">
-              <i data-lucide="megaphone" class="w-5 h-5 text-[#0E6B47]"></i>
-              <h3 class="text-lg font-bold text-[#084C32]">নোটিশ বোর্ড</h3>
-            </div>
-            <div id="noticesList" class="mt-4 space-y-3"></div>
-          </div>
-        </div>
+        <a id="socialFbLinkTop" href="https://www.facebook.com/AloorPothiksomaj" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[#0E6B47] hover:underline flex items-center gap-1">
+          ফেসবুক পেজ <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
       </div>
+      <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </div>
   </section>
 
@@ -514,7 +514,7 @@
         </div>
 
         <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-emerald-200">
-          <span>আলোর পথিক সমাজ সংঘ • স্থাপিত ২০১২ খ্রিঃ</span>
+          <span>আলোর পথিক সমাজ সংঘ • স্থাপিত ২০১৯ খ্রিঃ</span>
           <button type="button" id="footerAdminQuickBtn" class="underline text-[#F5D98E] hover:text-white font-semibold">অ্যাডমিন প্যানেল</button>
         </div>
       </div>
@@ -956,22 +956,22 @@ service cloud.firestore {
       measurementId: "G-EZ51YQWMKX"
     };
 
-    const STORAGE_KEY = "alorpothik_site_state_v4";
+    const STORAGE_KEY = "alorpothik_site_state_v5";
     const FB_STORAGE_KEY = "alorpothik_fb_config_v1";
 
     const DEFAULT_STATE = {
       siteName: "আলোর পথিক সমাজ সংঘ",
-      tagline: "যুব প্রয়াস • স্থাপিত ২০১২ খ্রিঃ",
+      tagline: "যুব প্রয়াস • স্থাপিত ২০১৯ খ্রিঃ",
       topNotice: "৮ম হিফযুল কুরআন প্রতিযোগিতা ২০২৬ সফলভাবে সম্পন্ন হয়েছে! আলোর পথিক পাঠাগার ও দাওয়াহ তহবিলে অংশ নিন।",
-      heroBadge: "যুব প্রয়াস • স্থাপিত ২০১২ খ্রিঃ • অরাজনৈতিক সমাজ সেবামূলক সংগঠন",
+      heroBadge: "যুব প্রয়াস • স্থাপিত ২০১৯ খ্রিঃ • অরাজনৈতিক সমাজ সেবামূলক সংগঠন",
       heroTitle: "পরিবর্তন শুরু হয় তোমার থেকেই— এসো সমাজের জন্য কিছু করি, একসাথে, একহয়ে!",
-      heroSubtitle: "সাহেব বাজার, মতলব উত্তর, চাঁদপুর থেকে পরিচালিত আলোর পথিক সমাজ সংঘ ২০১২ সাল থেকে হিফজুল কোরআন প্রতিযোগিতা, পাঠাগার, রিজালুল ফজর, কর্জে হাসানা (২০০+ উপকৃত), অসুস্থদের চিকিৎসা সহায়তা ও নানামুখী মানবকল্যাণ কার্যক্রম পরিচালনা করে আসছে।",
+      heroSubtitle: "সাহেব বাজার, মতলব উত্তর, চাঁদপুর থেকে পরিচালিত আলোর পথিক সমাজ সংঘ ২০১৯ সাল থেকে হিফজুল কোরআন প্রতিযোগিতা, পাঠাগার, রিজালুল ফজর, কর্জে হাসানা (২০০+ উপকৃত), অসুস্থদের চিকিৎসা সহায়তা ও নানামুখী মানবকল্যাণ কার্যক্রম পরিচালনা করে আসছে।",
       facebookUrl: "https://www.facebook.com/AloorPothiksomaj",
       phone: "+880 1872-547010",
       email: "alorpothik2012@gmail.com",
       address: "কলেজ রোড, সাহেব বাজার, মতলব উত্তর, চাঁদপুর-৩৬৪০",
       stats: [
-        { label: "প্রতিষ্ঠাকাল", value: "২০১২ খ্রিঃ" },
+        { label: "প্রতিষ্ঠাকাল", value: "২০১৯ খ্রিঃ" },
         { label: "কর্জে হাসানায় উপকৃত", value: "২০০+ জন" },
         { label: "হিফজুল কোরআন আসর", value: "৮টি সম্পন্ন" },
         { label: "কমিউনিটি রিভিউ", value: "১০০% (১২)" }
@@ -1564,9 +1564,9 @@ service cloud.firestore {
     function renderNotices() {
       const list = document.getElementById("noticesList");
       list.innerHTML = state.notices.map(function(n) {
-        return '<div class="bg-white rounded-xl p-3.5 border border-emerald-100/80">' +
+        return '<div class="bg-white rounded-xl p-4 border border-emerald-100 shadow-sm border-l-4 border-l-[#0E6B47]">' +
           '<div class="text-[11px] font-bold text-[#0E6B47]">' + escapeHtml(n.date) + '</div>' +
-          '<p class="text-sm text-slate-700 mt-1 leading-snug">' + escapeHtml(n.title) + '</p>' +
+          '<p class="text-sm text-slate-700 mt-1 leading-snug font-medium">' + escapeHtml(n.title) + '</p>' +
         '</div>';
       }).join("");
     }
